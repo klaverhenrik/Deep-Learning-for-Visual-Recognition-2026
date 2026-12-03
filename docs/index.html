@@ -5,18 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Learning for Visual Recognition 2026 – Exam slides</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  body { font-family: system-ui, sans-serif; max-width: 64rem; margin: 2.5rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
   h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin: 1.6rem 0 .4rem; }
   p.sub { color: #666; margin-top: 0; }
-  ul { padding-left: 1.2rem; }
-  li { margin: .35rem 0; }
+  ul { padding-left: 1.2rem; margin: 0; }
+  li { margin: .3rem 0; }
   a { color: #0b5cad; }
+  .layout { display: grid; grid-template-columns: 1fr 21rem; gap: 2.5rem; align-items: start; }
+  .calc-wrap { position: sticky; top: 1rem; }
+  @media (max-width: 52rem) { .layout { grid-template-columns: 1fr; } .calc-wrap { position: static; } }
+
+  /* calculator */
+  .calc { border: 1px solid #d0d7de; border-radius: 10px; padding: .8rem; background: #f8fafc; }
+  .calc h2 { margin: 0 0 .5rem; }
+  .calc input { width: 100%; box-sizing: border-box; font: 1.05rem Consolas, monospace; padding: .45rem .5rem; border: 1px solid #b6c2cf; border-radius: 6px; }
+  .calc .out { font: 1.35rem Consolas, monospace; text-align: right; min-height: 1.9rem; padding: .2rem .1rem; overflow-x: auto; white-space: nowrap; }
+  .calc .out.err { color: #b42318; font-size: .95rem; }
+  .keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+  .keys button { font: .95rem system-ui, sans-serif; padding: .45rem 0; border: 1px solid #cfd6de; border-radius: 6px; background: #fff; cursor: pointer; }
+  .keys button:hover { background: #eef3f8; }
+  .keys button.fn { background: #eef2f7; }
+  .keys button.op { background: #e3ebf5; font-weight: 600; }
+  .keys button.eq { background: #0b5cad; color: #fff; border-color: #0b5cad; font-weight: 600; }
+  .keys button.clr { background: #fbeaea; }
+  .hist { margin-top: .6rem; max-height: 14rem; overflow-y: auto; font: .85rem Consolas, monospace; }
+  .hist div { padding: .2rem .3rem; border-top: 1px solid #e5e9ee; cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; }
+  .hist div:hover { background: #eef3f8; }
+  .hist .r { font-weight: 600; white-space: nowrap; }
+  .help { font-size: .8rem; color: #555; margin-top: .5rem; }
+  .help code { background: #eef2f7; padding: 0 .2rem; border-radius: 3px; }
 </style>
 </head>
 <body>
 <h1>Deep Learning for Visual Recognition 2026</h1>
-<p class="sub">Exam material – slides printed 4 per page (landscape A4)</p>
+<p class="sub">Exam material – slides printed 4 per page (landscape A4) and lecture notes</p>
 
+<div class="layout">
+<main>
 <h2>Curriculum</h2>
 <ul>
   <li><a href="exam_slides/Curriculum.pdf">Curriculum – learning goals for the exam</a></li>
@@ -57,5 +83,208 @@
   <li><a href="lecture_notes/lecture13_notes.pdf">Lecture 13 – Advanced topics</a></li>
   <li><a href="lecture_notes/bonus_lecture_week4_evaluation_metrics_notes.pdf">Bonus lecture – Evaluation metrics</a></li>
 </ul>
+</main>
+
+<aside class="calc-wrap">
+<div class="calc" id="calc">
+  <h2>Calculator</h2>
+  <input id="expr" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. floor((64 + 2*2 - 5)/2) + 1" aria-label="Expression">
+  <div class="out" id="out" aria-live="polite">&nbsp;</div>
+  <div class="keys" id="keys">
+    <button class="fn" data-ins="sqrt(">√x</button>
+    <button class="fn" data-ins="^2">x²</button>
+    <button class="fn" data-ins="^">xʸ</button>
+    <button class="fn" data-ins="exp(">eˣ</button>
+    <button class="fn" data-ins="sigmoid(">σ(x)</button>
+
+    <button class="fn" data-ins="ln(">ln</button>
+    <button class="fn" data-ins="log2(">log₂</button>
+    <button class="fn" data-ins="log10(">log₁₀</button>
+    <button class="fn" data-ins="floor(">⌊x⌋</button>
+    <button class="fn" data-ins="max(">max</button>
+
+    <button data-ins="7">7</button><button data-ins="8">8</button><button data-ins="9">9</button>
+    <button class="op" data-ins="/">÷</button><button class="clr" data-act="back">⌫</button>
+
+    <button data-ins="4">4</button><button data-ins="5">5</button><button data-ins="6">6</button>
+    <button class="op" data-ins="*">×</button><button class="clr" data-act="clear">C</button>
+
+    <button data-ins="1">1</button><button data-ins="2">2</button><button data-ins="3">3</button>
+    <button class="op" data-ins="-">−</button><button class="op" data-ins="(">(</button>
+
+    <button data-ins="0">0</button><button data-ins=".">.</button><button class="fn" data-ins="ans">ans</button>
+    <button class="op" data-ins="+">+</button><button class="op" data-ins=")">)</button>
+
+    <button class="fn" data-ins="e">e</button><button class="fn" data-ins="pi">π</button><button class="fn" data-ins=",">,</button>
+    <button class="eq" data-act="eval" style="grid-column: span 2">=</button>
+  </div>
+  <div class="hist" id="hist"></div>
+  <div class="help">
+    Type or click, then press <b>Enter</b>. Click a line in the history to reuse it.<br>
+    Functions: <code>sqrt exp ln log2 log10 floor ceil round abs min max sigmoid</code>.
+    Constants: <code>e pi ans</code>. Powers: <code>2^10</code>.
+    Pasted symbols <code>× · ÷ − ² √</code> also work.
+  </div>
+</div>
+</aside>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var FN = {
+    sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, log: Math.log, log2: Math.log2, log10: Math.log10,
+    floor: Math.floor, ceil: Math.ceil, round: Math.round, abs: Math.abs,
+    min: Math.min, max: Math.max, sigmoid: function (x) { return 1 / (1 + Math.exp(-x)); }
+  };
+  var ans = 0;
+
+  function normalise(s) {
+    return s.replace(/[×·⋅∗]/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-")
+            .replace(/²/g, "^2").replace(/³/g, "^3").replace(/√\s*(\d*\.?\d+)/g, "sqrt($1)").replace(/√/g, "sqrt").replace(/π/g, "pi")
+            .replace(/σ/g, "sigmoid").replace(/\*\*/g, "^");
+  }
+
+  function tokenize(s) {
+    var t = [], i = 0, m;
+    while (i < s.length) {
+      var c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if ((m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i)))) { t.push({ k: "num", v: parseFloat(m[0]) }); i += m[0].length; continue; }
+      if ((m = /^[a-z_][a-z0-9_]*/i.exec(s.slice(i)))) { t.push({ k: "id", v: m[0].toLowerCase() }); i += m[0].length; continue; }
+      if ("+-*/^(),".indexOf(c) >= 0) { t.push({ k: c }); i++; continue; }
+      throw new Error("Unexpected character '" + c + "'");
+    }
+    return t;
+  }
+
+  // recursive descent: expr = term {(+|-) term}; term = unary {(*|/) unary}; unary = -unary | power; power = atom [^ unary]
+  function parse(tokens) {
+    var p = 0;
+    function peek() { return tokens[p] && tokens[p].k; }
+    function eat(k) { if (peek() !== k) throw new Error(k === ")" ? "Missing )" : "Expected " + k); p++; }
+    function expr() {
+      var v = term();
+      while (peek() === "+" || peek() === "-") { var o = tokens[p++].k, r = term(); v = o === "+" ? v + r : v - r; }
+      return v;
+    }
+    function term() {
+      var v = unary();
+      while (peek() === "*" || peek() === "/" || peek() === "(" || peek() === "num" || peek() === "id") {
+        var k = peek();
+        if (k === "*" || k === "/") { p++; var r = unary(); v = k === "*" ? v * r : v / r; }
+        else v = v * power();           // implicit multiplication: 2pi, 2(3+4), 3 sqrt(2)
+      }
+      return v;
+    }
+    function unary() {
+      if (peek() === "-") { p++; return -unary(); }
+      if (peek() === "+") { p++; return unary(); }
+      return power();
+    }
+    function power() {
+      var b = atom();
+      if (peek() === "^") { p++; return Math.pow(b, unary()); }   // right-associative, -2^2 = -4
+      return b;
+    }
+    function atom() {
+      var tk = tokens[p];
+      if (!tk) throw new Error("Incomplete expression");
+      if (tk.k === "num") { p++; return tk.v; }
+      if (tk.k === "(") { p++; var v = expr(); eat(")"); return v; }
+      if (tk.k === "id") {
+        p++;
+        if (tk.v === "e") return Math.E;
+        if (tk.v === "pi") return Math.PI;
+        if (tk.v === "ans") return ans;
+        var f = FN[tk.v];
+        if (!f) throw new Error("Unknown name '" + tk.v + "'");
+        if (peek() !== "(") throw new Error(tk.v + " needs brackets, e.g. " + tk.v + "(2)");
+        p++;
+        var args = [expr()];
+        while (peek() === ",") { p++; args.push(expr()); }
+        eat(")");
+        return f.apply(null, args);
+      }
+      throw new Error("Unexpected '" + tk.k + "'");
+    }
+    var v = expr();
+    if (p < tokens.length) throw new Error(tokens[p].k === ")" ? "Too many )" : "Unexpected '" + (tokens[p].v || tokens[p].k) + "'");
+    return v;
+  }
+
+  function evaluate(s) {
+    s = normalise(s);
+    var opens = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+    if (opens > 0) s += ")".repeat(opens);    // auto-close brackets
+    return parse(tokenize(s));
+  }
+
+  function fmt(v) {
+    if (!isFinite(v)) return isNaN(v) ? "undefined" : (v > 0 ? "∞" : "−∞");
+    if (v === 0) return "0";
+    var a = Math.abs(v);
+    if (a >= 1e12 || a < 1e-6) return v.toExponential(6).replace(/\.?0+e/, "e");
+    var s = parseFloat(v.toPrecision(10)).toString();
+    if (Number.isInteger(parseFloat(s)) && a >= 1e4) s = parseFloat(s).toLocaleString("en-US");
+    return s;
+  }
+
+  var input = document.getElementById("expr"), out = document.getElementById("out"), hist = document.getElementById("hist");
+
+  function show(text, err) { out.textContent = text || " "; out.className = "out" + (err ? " err" : ""); }
+
+  function run() {
+    var s = input.value.trim();
+    if (!s) return;
+    try {
+      var v = evaluate(s);
+      ans = v;
+      show("= " + fmt(v));
+      var row = document.createElement("div");
+      var a = document.createElement("span"); a.textContent = s;
+      var b = document.createElement("span"); b.className = "r"; b.textContent = fmt(v);
+      row.appendChild(a); row.appendChild(b);
+      row.title = "Click to reuse";
+      row.addEventListener("click", function () { input.value = s; input.focus(); preview(); });
+      hist.insertBefore(row, hist.firstChild);
+      input.select();
+    } catch (e) { show(e.message, true); }
+  }
+
+  function preview() {
+    var s = input.value.trim();
+    if (!s) { show(""); return; }
+    try { show("= " + fmt(evaluate(s))); } catch (e) { show(""); }
+  }
+
+  function insert(text) {
+    var st = input.selectionStart, en = input.selectionEnd, v = input.value;
+    input.value = v.slice(0, st) + text + v.slice(en);
+    input.selectionStart = input.selectionEnd = st + text.length;
+    input.focus(); preview();
+  }
+
+  document.getElementById("keys").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.ins !== undefined) insert(b.dataset.ins);
+    else if (b.dataset.act === "eval") run();
+    else if (b.dataset.act === "clear") { input.value = ""; show(""); input.focus(); }
+    else if (b.dataset.act === "back") {
+      var st = input.selectionStart, en = input.selectionEnd, v = input.value;
+      if (st === en && st > 0) st--;
+      input.value = v.slice(0, st) + v.slice(en);
+      input.selectionStart = input.selectionEnd = st; input.focus(); preview();
+    }
+  });
+  input.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { ev.preventDefault(); run(); }
+    if (ev.key === "Escape") { input.value = ""; show(""); }
+  });
+  input.addEventListener("input", preview);
+
+  window.__calcEvaluate = evaluate;   // used for self-test only
+})();
+</script>
 </body>
 </html>
